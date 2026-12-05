@@ -144,7 +144,7 @@
 				<h2 id="before">Before the trip</h2>
 				<div class="checks">
 					<label class="check"><input type="checkbox" id="s12" /><time>9 Nov</time><div class="t"><strong>Decide on a prenup</strong><span>Optional. Default is Zugewinngemeinschaft. To sign before the wedding, book a notary before 6 Dec. Can also be signed later.</span></div></label>
-					<label class="check"><input type="checkbox" id="s2" /><time>23 Nov</time><div class="t"><strong>Buy the apostille online</strong><span>Danish Foreign Ministry webshop. Keep the receipt email.</span></div></label>
+					<label class="check"><input type="checkbox" id="s2" checked /><time>23 Nov</time><div class="t"><strong>Buy the apostille online</strong><span>Done 5 Dec. Receipt is in Gmail from the Ministry's webshop.</span></div></label>
 					<label class="check"><input type="checkbox" id="s3" /><time>6 Dec</time><div class="t"><strong>Pack documents</strong><span>Both IDs, apostille receipt on your phone, a folder for the certificates.</span></div></label>
 				</div>
 			</section>
@@ -155,7 +155,7 @@
 					<label class="check"><input type="checkbox" id="s18" /><time>8 Dec</time><div class="t"><strong>Withdraw money for Bea</strong></div></label>
 					<label class="check"><input type="checkbox" id="s19" /><time>8 Dec</time><div class="t"><strong>Send Bea the room number</strong></div></label>
 					<label class="check"><input type="checkbox" id="s4" /><time>9 Dec</time><div class="t"><strong>Keep both certificates safe</strong><span>You get two on the day, already in German. Take a photo of one.</span></div></label>
-					<label class="check"><input type="checkbox" id="s5" /><time>10 Dec</time><div class="t"><strong>Get the apostille in person</strong><span>Take one original and the receipt to the Ministry. Stamped while you wait.</span></div></label>
+					<label class="check"><input type="checkbox" id="s5" /><time>10 Dec</time><div class="t"><strong>Get the apostille in person</strong><span>Asiatisk Plads 2. Thursday 9:00–12:00 or 13:30–15:30, take a queue number. Bring one original certificate and the receipt email. Stamped while you wait.</span></div></label>
 				</div>
 			</section>
 
@@ -200,7 +200,7 @@
 				document.getElementById('fill').style.width = (n / boxes.length * 100) + '%';
 			};
 			boxes.forEach(b => {
-				b.checked = !!saved[b.id];
+				b.checked = (b.id in saved) ? !!saved[b.id] : b.defaultChecked;
 				b.addEventListener('change', () => {
 					saved[b.id] = b.checked;
 					try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
