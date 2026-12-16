@@ -200,7 +200,7 @@
 				document.getElementById('fill').style.width = (n / boxes.length * 100) + '%';
 			};
 			boxes.forEach(b => {
-				b.checked = (b.id in saved) ? !!saved[b.id] : b.defaultChecked;
+				b.checked = b.defaultChecked || !!saved[b.id];
 				b.addEventListener('change', () => {
 					saved[b.id] = b.checked;
 					try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
